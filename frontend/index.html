@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AXIOM — The Unified Asset & Operations Brain. Industrial Knowledge Intelligence Platform.">
+    <title>AXIOM — The Unified Asset & Operations Brain</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header id="app-header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">◆</div>
+                <div class="logo-text">
+                    <span class="logo-name">AXIOM</span>
+                    <span class="logo-subtitle">Unified Asset & Operations Brain</span>
+                </div>
+            </div>
+        </div>
+        <nav class="header-tabs">
+            <button class="tab-btn active" data-tab="upload" id="tab-upload">
+                <span class="tab-icon">📄</span> Document Upload
+            </button>
+            <button class="tab-btn" data-tab="chat" id="tab-chat">
+                <span class="tab-icon">🧠</span> Expert Copilot
+            </button>
+            <button class="tab-btn" data-tab="timeline" id="tab-timeline">
+                <span class="tab-icon">📊</span> Equipment Timeline
+            </button>
+            <button class="tab-btn" data-tab="graph" id="tab-graph">
+                <span class="tab-icon">🔗</span> Knowledge Graph
+            </button>
+        </nav>
+        <div class="header-right">
+            <div class="status-indicator" id="system-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main">
+
+        <!-- ==================== UPLOAD TAB ==================== -->
+        <section class="tab-content active" id="content-upload">
+            <div class="upload-container">
+                <div class="upload-left">
+                    <div class="glass-card upload-zone" id="drop-zone">
+                        <div class="upload-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                            </svg>
+                        </div>
+                        <h2>Drop documents here</h2>
+                        <p>PDF, TXT, Images (P&ID redline detection)</p>
+                        <input type="file" id="file-input" multiple accept=".pdf,.txt,.png,.jpg,.jpeg,.bmp" hidden>
+                        <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                            Browse Files
+                        </button>
+                    </div>
+                    <div class="glass-card" id="upload-log">
+                        <h3>📋 Ingestion Log</h3>
+                        <div id="upload-results"></div>
+                    </div>
+                </div>
+                <div class="upload-right">
+                    <div class="glass-card stats-card">
+                        <h3>📊 Knowledge Graph Status</h3>
+                        <div class="stats-grid" id="graph-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-equipment">—</span>
+                                <span class="stat-label">Equipment</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-documents">—</span>
+                                <span class="stat-label">Documents</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-events">—</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-relationships">—</span>
+                                <span class="stat-label">Relationships</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-persons">—</span>
+                                <span class="stat-label">Persons</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-regulations">—</span>
+                                <span class="stat-label">Regulations</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card">
+                        <h3>📡 Live Telemetry</h3>
+                        <div id="telemetry-display"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAT TAB ==================== -->
+        <section class="tab-content" id="content-chat">
+            <div class="chat-container">
+                <div class="chat-left">
+                    <div class="glass-card chat-panel">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-welcome">
+                                <div class="welcome-icon">🧠</div>
+                                <h2>AXIOM Expert Copilot</h2>
+                                <p>Ask any question about your industrial assets. I'll retrieve evidence, run multi-agent debate, and validate against physics constraints.</p>
+                                <div class="example-queries">
+                                    <button class="example-btn" onclick="askExample('Can we safely isolate 12-V-102 and start hot work right now?')">
+                                        "Can we safely isolate 12-V-102 and start hot work?"
+                                    </button>
+                                    <button class="example-btn" onclick="askExample('Why did Pump 12-P-101A trip twice this month?')">
+                                        "Why did Pump 12-P-101A trip twice this month?"
+                                    </button>
+                                    <button class="example-btn" onclick="askExample('What is the maintenance history of compressor 12-K-401?')">
+                                        "Maintenance history of compressor 12-K-401?"
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="input-wrapper">
+                                <input type="text" id="chat-input" placeholder="Ask AXIOM..." 
+                                       onkeydown="if(event.key==='Enter')sendQuery()">
+                                <button class="btn btn-send" onclick="sendQuery()" id="send-btn">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="input-options">
+                                <label class="toggle-label">
+                                    <input type="checkbox" id="enable-debate" checked>
+                                    <span>Multi-Agent Debate</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-right">
+                    <div class="glass-card evidence-panel" id="evidence-panel">
+                        <h3>📋 Evidence Panel</h3>
+                        <p class="panel-hint">Ask a question to see the evidence trace, agent opinions, and reasoning details here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TIMELINE TAB ==================== -->
+        <section class="tab-content" id="content-timeline">
+            <div class="timeline-container">
+                <div class="glass-card timeline-controls">
+                    <h3>🏭 Equipment Timeline Explorer</h3>
+                    <div class="timeline-select-row">
+                        <select id="timeline-equipment" class="select-input">
+                            <option value="">Select equipment...</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="loadTimeline()">Load Timeline</button>
+                    </div>
+                </div>
+                <div class="glass-card timeline-view" id="timeline-view">
+                    <p class="panel-hint">Select equipment to view its Dynamic Equipment Timeline — a chronological ledger of every event, document, and decision.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GRAPH TAB ==================== -->
+        <section class="tab-content" id="content-graph">
+            <div class="graph-container">
+                <div class="glass-card">
+                    <h3>⚠️ Knowledge Contradictions</h3>
+                    <div id="contradictions-list"></div>
+                </div>
+                <div class="glass-card">
+                    <h3>🏗️ Equipment Registry</h3>
+                    <div id="equipment-registry"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

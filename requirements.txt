@@ -1,0 +1,41 @@
+# AXIOM Core Dependencies
+# =======================
+
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Database Drivers
+neo4j==5.27.0
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+
+# Pydantic
+pydantic==2.11.1
+pydantic-settings==2.7.1
+
+# Document Parsing
+PyMuPDF==1.25.3
+
+# Computer Vision (redline detection)
+opencv-python-headless==4.11.0.86
+numpy==2.2.3
+
+# NLP & Fuzzy Matching
+rapidfuzz==3.12.1
+
+# Symbolic Solver
+z3-solver==4.13.4.0
+
+# Embeddings (lightweight)
+sentence-transformers==3.4.1
+
+# Utilities
+python-dotenv==1.0.1
+httpx==0.28.1
+uuid6==2024.7.10
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.3
