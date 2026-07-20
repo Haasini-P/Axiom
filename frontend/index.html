@@ -179,13 +179,37 @@
         <!-- ==================== GRAPH TAB ==================== -->
         <section class="tab-content" id="content-graph">
             <div class="graph-container">
-                <div class="glass-card">
-                    <h3>⚠️ Knowledge Contradictions</h3>
-                    <div id="contradictions-list"></div>
+                <div class="glass-card graph-viz-card">
+                    <div class="graph-viz-header">
+                        <h3>🔗 Knowledge Graph Visualization</h3>
+                        <div class="graph-controls">
+                            <button class="btn btn-sm" onclick="resetGraphView()" title="Reset view">⟳ Reset</button>
+                            <select id="graph-focus-select" class="select-input select-sm" onchange="focusGraphNode(this.value)">
+                                <option value="">Focus on equipment...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="graph-canvas-wrapper" id="graph-canvas-wrapper">
+                        <canvas id="graph-canvas"></canvas>
+                        <div class="graph-legend">
+                            <span class="legend-item"><span class="legend-dot" style="background:#6366f1"></span>Equipment</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:#22d3ee"></span>Document</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Event</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Regulation</span>
+                            <span class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span>Parameter</span>
+                        </div>
+                    </div>
+                    <div class="graph-tooltip" id="graph-tooltip"></div>
                 </div>
-                <div class="glass-card">
-                    <h3>🏗️ Equipment Registry</h3>
-                    <div id="equipment-registry"></div>
+                <div class="graph-bottom-panels">
+                    <div class="glass-card">
+                        <h3>⚠️ Knowledge Contradictions</h3>
+                        <div id="contradictions-list"></div>
+                    </div>
+                    <div class="glass-card">
+                        <h3>🏗️ Equipment Registry</h3>
+                        <div id="equipment-registry"></div>
+                    </div>
                 </div>
             </div>
         </section>

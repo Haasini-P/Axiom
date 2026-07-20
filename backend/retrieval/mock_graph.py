@@ -260,6 +260,10 @@ class MockNeo4jDriver:
     def get_equipment_failure_modes(self, tag: str) -> List[Dict]:
         return self._failure_modes.get(tag, [])
 
+    def get_applicable_regulations(self, tag: str) -> List[Dict]:
+        """Get regulations applicable to an equipment tag."""
+        return self._regulations
+
     def get_contradictions(self) -> List[Dict]:
         return self._contradictions
 
@@ -273,6 +277,36 @@ class MockNeo4jDriver:
             "person": 6,
             "relationships": len(self._equipment) * 3 + len(self._documents) * 2 + total_events,
         }
+
+    def search_equipment_fulltext(self, query: str, limit: int = 10) -> List[Dict]:
+        """Full-text search across equipment nodes (mock)."""
+        query_lower = query.lower()
+        results = []
+        for eq in self._equipment.values():
+            tag = eq.get("tag", "").lower()
+            name = eq.get("name", "").lower()
+            desc = eq.get("description", "").lower()
+            if query_lower in tag or query_lower in name or query_lower in desc:
+                results.append({**eq, "search_score": 1.0})
+        # Also partial match
+        if not results:
+            for eq in self._equipment.values():
+                for word in query_lower.split():
+                    if len(word) > 2 and (word in eq.get("name", "").lower() or word in eq.get("tag", "").lower()):
+                        results.append({**eq, "search_score": 0.5})
+                        break
+        return results[:limit]
+
+    def search_documents_fulltext(self, query: str, limit: int = 10) -> List[Dict]:
+        """Full-text search across document nodes (mock)."""
+        query_lower = query.lower()
+        results = []
+        for doc in self._documents:
+            title = doc.get("title", "").lower()
+            summary = doc.get("content_summary", "").lower()
+            if any(word in title or word in summary for word in query_lower.split() if len(word) > 2):
+                results.append({**doc, "search_score": 0.7})
+        return results[:limit]
 
     def get_documents_for_query(self, query: str, tag: Optional[str] = None) -> List[Dict]:
         query_lower = query.lower()
@@ -298,3 +332,4 @@ class MockNeo4jDriver:
 
     def run_cypher(self, query: str, params: Dict = None) -> List[Dict]:
         return []
+

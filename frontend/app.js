@@ -474,8 +474,35 @@ async function loadTimeline() {
 }
 
 // ============================================================
-// Graph Tab
+// Graph Tab — Interactive Force-Directed Visualization
 // ============================================================
+
+// Graph state
+let graphNodes = [];
+let graphEdges = [];
+let graphAnimFrame = null;
+let graphDragNode = null;
+let graphHoverNode = null;
+let graphCanvas = null;
+let graphCtx = null;
+let graphRunning = false;
+
+const NODE_COLORS = {
+    equipment:  '#6366f1',
+    document:   '#22d3ee',
+    event:      '#f59e0b',
+    regulation: '#10b981',
+    parameter:  '#a78bfa',
+};
+
+const NODE_RADIUS = {
+    equipment: 22,
+    document: 16,
+    event: 14,
+    regulation: 15,
+    parameter: 12,
+};
+
 async function loadGraphData() {
     // Load contradictions
     try {
@@ -524,9 +551,426 @@ async function loadGraphData() {
                 `;
             }).join('');
         }
+
+        // Build graph visualization
+        buildGraphVisualization(data.equipment || []);
     } catch (e) {
         document.getElementById('equipment-registry').innerHTML =
             '<p class="panel-hint">Cannot load equipment — check backend connection.</p>';
+    }
+}
+
+async function buildGraphVisualization(equipment) {
+    graphNodes = [];
+    graphEdges = [];
+
+    const wrapper = document.getElementById('graph-canvas-wrapper');
+    graphCanvas = document.getElementById('graph-canvas');
+    if (!graphCanvas || !wrapper) return;
+
+    graphCanvas.width = wrapper.clientWidth * (window.devicePixelRatio || 1);
+    graphCanvas.height = wrapper.clientHeight * (window.devicePixelRatio || 1);
+    graphCanvas.style.width = wrapper.clientWidth + 'px';
+    graphCanvas.style.height = wrapper.clientHeight + 'px';
+    graphCtx = graphCanvas.getContext('2d');
+    graphCtx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+
+    const W = wrapper.clientWidth;
+    const H = wrapper.clientHeight;
+    const cx = W / 2, cy = H / 2;
+
+    // Populate the focus dropdown
+    const focusSelect = document.getElementById('graph-focus-select');
+    if (focusSelect) {
+        focusSelect.innerHTML = '<option value="">Focus on equipment...</option>';
+        equipment.forEach(eq => {
+            focusSelect.innerHTML += `<option value="${eq.tag}">${eq.tag} — ${eq.name}</option>`;
+        });
+    }
+
+    // 1. Add equipment nodes in a circle around center
+    const eqCount = equipment.length;
+    equipment.forEach((eq, i) => {
+        const angle = (2 * Math.PI * i) / eqCount - Math.PI / 2;
+        const r = Math.min(W, H) * 0.28;
+        graphNodes.push({
+            id: eq.tag,
+            label: eq.tag,
+            type: 'equipment',
+            detail: `${eq.name}\nClass: ${eq.equipment_class}\nCriticality: ${eq.criticality}\nState: ${eq.operating_state}`,
+            x: cx + r * Math.cos(angle),
+            y: cy + r * Math.sin(angle),
+            vx: 0, vy: 0,
+            pinned: false,
+        });
+    });
+
+    // 2. Fetch detailed connections for the first equipment (most connected)
+    const detailTags = equipment.map(e => e.tag);
+    const allConnections = [];
+
+    try {
+        // Load connections for each equipment (detail + events)
+        const detailPromises = detailTags.slice(0, 5).map(async tag => {
+            const [detailRes, timelineRes] = await Promise.all([
+                fetch(`${API_BASE}/api/v1/graph/equipment/${encodeURIComponent(tag)}`).then(r => r.json()).catch(() => null),
+                fetch(`${API_BASE}/api/v1/timeline/${encodeURIComponent(tag)}`).then(r => r.json()).catch(() => null),
+            ]);
+            if (detailRes && timelineRes) detailRes.events = timelineRes.events || [];
+            return detailRes;
+        });
+        const details = await Promise.all(detailPromises);
+
+        const docSet = new Set();
+        const eventSet = new Set();
+
+        details.forEach(detail => {
+            if (!detail) return;
+            const eqTag = detail.equipment?.tag;
+            if (!eqTag) return;
+
+            // Add connected equipment edges
+            (detail.connections || []).forEach(conn => {
+                const targetExists = graphNodes.find(n => n.id === conn.tag);
+                if (targetExists) {
+                    graphEdges.push({ from: eqTag, to: conn.tag, label: conn.relationship || 'CONNECTED_TO' });
+                }
+            });
+
+            // Add document nodes
+            (detail.documents || []).forEach(doc => {
+                if (!docSet.has(doc.doc_id)) {
+                    docSet.add(doc.doc_id);
+                    const eqNode = graphNodes.find(n => n.id === eqTag);
+                    graphNodes.push({
+                        id: doc.doc_id,
+                        label: doc.title?.length > 22 ? doc.title.slice(0, 20) + '…' : (doc.title || doc.doc_id),
+                        type: 'document',
+                        detail: `${doc.title}\nType: ${doc.doc_type}\nVersion: ${doc.version || 'N/A'}`,
+                        x: (eqNode?.x || cx) + (Math.random() - 0.5) * 120,
+                        y: (eqNode?.y || cy) + (Math.random() - 0.5) * 120,
+                        vx: 0, vy: 0,
+                        pinned: false,
+                    });
+                }
+                graphEdges.push({ from: eqTag, to: doc.doc_id, label: 'HAS_DOCUMENT' });
+            });
+
+            // Add event nodes
+            (detail.events || []).forEach(evt => {
+                if (!eventSet.has(evt.event_id)) {
+                    eventSet.add(evt.event_id);
+                    const eqNode = graphNodes.find(n => n.id === eqTag);
+                    const evtLabel = evt.event_type === 'incident' ? '⚡ ' + evt.event_id : evt.event_id;
+                    graphNodes.push({
+                        id: evt.event_id,
+                        label: evtLabel,
+                        type: 'event',
+                        detail: `${evt.description?.slice(0, 120) || ''}\nType: ${evt.event_type}\nSeverity: ${evt.severity || 'N/A'}`,
+                        x: (eqNode?.x || cx) + (Math.random() - 0.5) * 160,
+                        y: (eqNode?.y || cy) + (Math.random() - 0.5) * 160,
+                        vx: 0, vy: 0,
+                        pinned: false,
+                    });
+                }
+                graphEdges.push({ from: eqTag, to: evt.event_id, label: 'HAS_EVENT' });
+            });
+
+            // Add process parameter nodes
+            (detail.parameters || []).forEach(param => {
+                const paramId = `param_${param.name}_${eqTag}`;
+                if (!graphNodes.find(n => n.id === paramId)) {
+                    const eqNode = graphNodes.find(n => n.id === eqTag);
+                    graphNodes.push({
+                        id: paramId,
+                        label: param.name?.replace(/_/g, ' ') || paramId,
+                        type: 'parameter',
+                        detail: `${param.name}\nNormal: ${param.normal_max ?? '?'} ${param.unit || ''}\nAlarm: ${param.alarm_high ?? '?'} ${param.unit || ''}`,
+                        x: (eqNode?.x || cx) + (Math.random() - 0.5) * 100,
+                        y: (eqNode?.y || cy) + (Math.random() - 0.5) * 100,
+                        vx: 0, vy: 0,
+                        pinned: false,
+                    });
+                    graphEdges.push({ from: eqTag, to: paramId, label: 'MONITORS' });
+                }
+            });
+        });
+
+        // Add regulation nodes
+        try {
+            const regRes = await fetch(`${API_BASE}/api/v1/graph/contradictions`);
+            // Just add two regulation nodes as decoration
+            ['OISD-144', 'IS-5572'].forEach((regId, i) => {
+                if (!graphNodes.find(n => n.id === regId)) {
+                    graphNodes.push({
+                        id: regId,
+                        label: regId,
+                        type: 'regulation',
+                        detail: `Regulation: ${regId}\nApplicable to all safety-critical equipment`,
+                        x: cx + (i === 0 ? -1 : 1) * W * 0.35,
+                        y: cy + H * 0.3,
+                        vx: 0, vy: 0,
+                        pinned: false,
+                    });
+                }
+            });
+        } catch (_) {}
+
+    } catch (e) {
+        console.warn('Graph build error:', e);
+    }
+
+    // Start physics simulation
+    startGraphSimulation(W, H);
+    setupGraphInteraction(wrapper);
+}
+
+function startGraphSimulation(W, H) {
+    if (graphAnimFrame) cancelAnimationFrame(graphAnimFrame);
+    graphRunning = true;
+
+    const REPULSION = 4000;
+    const SPRING_K = 0.008;
+    const SPRING_LEN = 130;
+    const DAMPING = 0.88;
+    const DT = 0.9;
+    const CENTERING = 0.001;
+
+    function tick() {
+        if (!graphRunning) return;
+
+        // Repulsion between all nodes
+        for (let i = 0; i < graphNodes.length; i++) {
+            for (let j = i + 1; j < graphNodes.length; j++) {
+                const a = graphNodes[i], b = graphNodes[j];
+                let dx = b.x - a.x, dy = b.y - a.y;
+                let dist = Math.sqrt(dx * dx + dy * dy) || 1;
+                let force = REPULSION / (dist * dist);
+                let fx = (dx / dist) * force;
+                let fy = (dy / dist) * force;
+                if (!a.pinned) { a.vx -= fx * DT; a.vy -= fy * DT; }
+                if (!b.pinned) { b.vx += fx * DT; b.vy += fy * DT; }
+            }
+        }
+
+        // Spring attraction along edges
+        for (const edge of graphEdges) {
+            const a = graphNodes.find(n => n.id === edge.from);
+            const b = graphNodes.find(n => n.id === edge.to);
+            if (!a || !b) continue;
+            let dx = b.x - a.x, dy = b.y - a.y;
+            let dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            let displacement = dist - SPRING_LEN;
+            let force = SPRING_K * displacement;
+            let fx = (dx / dist) * force;
+            let fy = (dy / dist) * force;
+            if (!a.pinned) { a.vx += fx * DT; a.vy += fy * DT; }
+            if (!b.pinned) { b.vx -= fx * DT; b.vy -= fy * DT; }
+        }
+
+        // Centering + damping + update positions
+        for (const node of graphNodes) {
+            if (node.pinned) continue;
+            node.vx += (W / 2 - node.x) * CENTERING;
+            node.vy += (H / 2 - node.y) * CENTERING;
+            node.vx *= DAMPING;
+            node.vy *= DAMPING;
+            node.x += node.vx;
+            node.y += node.vy;
+            // Boundary clamping
+            const r = NODE_RADIUS[node.type] || 14;
+            node.x = Math.max(r, Math.min(W - r, node.x));
+            node.y = Math.max(r, Math.min(H - r, node.y));
+        }
+
+        drawGraph(W, H);
+        graphAnimFrame = requestAnimationFrame(tick);
+    }
+
+    tick();
+}
+
+function drawGraph(W, H) {
+    const ctx = graphCtx;
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Draw edges
+    for (const edge of graphEdges) {
+        const a = graphNodes.find(n => n.id === edge.from);
+        const b = graphNodes.find(n => n.id === edge.to);
+        if (!a || !b) continue;
+
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+    }
+
+    // Highlight edges for hovered node
+    if (graphHoverNode) {
+        for (const edge of graphEdges) {
+            if (edge.from !== graphHoverNode.id && edge.to !== graphHoverNode.id) continue;
+            const a = graphNodes.find(n => n.id === edge.from);
+            const b = graphNodes.find(n => n.id === edge.to);
+            if (!a || !b) continue;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = 'rgba(99, 102, 241, 0.5)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+    }
+
+    // Draw nodes
+    for (const node of graphNodes) {
+        const r = NODE_RADIUS[node.type] || 14;
+        const color = NODE_COLORS[node.type] || '#6366f1';
+        const isHover = graphHoverNode === node;
+        const isDrag = graphDragNode === node;
+
+        // Glow
+        if (isHover || isDrag) {
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, r + 8, 0, Math.PI * 2);
+            ctx.fillStyle = color.replace(')', ', 0.15)').replace('rgb', 'rgba');
+            ctx.fill();
+        }
+
+        // Node circle
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
+        const grad = ctx.createRadialGradient(node.x - r * 0.3, node.y - r * 0.3, r * 0.1, node.x, node.y, r);
+        grad.addColorStop(0, lightenColor(color, 30));
+        grad.addColorStop(1, color);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = isHover ? '#fff' : 'rgba(255,255,255,0.2)';
+        ctx.lineWidth = isHover ? 2 : 1;
+        ctx.stroke();
+
+        // Label
+        ctx.fillStyle = isHover ? '#fff' : 'rgba(241, 245, 249, 0.8)';
+        ctx.font = `${isHover ? '600' : '500'} ${node.type === 'equipment' ? '10px' : '8.5px'} Inter, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const label = node.label.length > 14 ? node.label.slice(0, 12) + '…' : node.label;
+        ctx.fillText(label, node.x, node.y + r + 12);
+    }
+}
+
+function lightenColor(hex, percent) {
+    const num = parseInt(hex.replace('#', ''), 16);
+    const r = Math.min(255, (num >> 16) + percent);
+    const g = Math.min(255, ((num >> 8) & 0xff) + percent);
+    const b = Math.min(255, (num & 0xff) + percent);
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+function setupGraphInteraction(wrapper) {
+    const canvas = graphCanvas;
+    const tooltip = document.getElementById('graph-tooltip');
+    const dpr = window.devicePixelRatio || 1;
+
+    function getMousePos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function findNodeAt(pos) {
+        for (let i = graphNodes.length - 1; i >= 0; i--) {
+            const n = graphNodes[i];
+            const r = NODE_RADIUS[n.type] || 14;
+            const dx = pos.x - n.x, dy = pos.y - n.y;
+            if (dx * dx + dy * dy <= (r + 6) * (r + 6)) return n;
+        }
+        return null;
+    }
+
+    canvas.addEventListener('mousedown', e => {
+        const pos = getMousePos(e);
+        const node = findNodeAt(pos);
+        if (node) {
+            graphDragNode = node;
+            node.pinned = true;
+        }
+    });
+
+    canvas.addEventListener('mousemove', e => {
+        const pos = getMousePos(e);
+
+        if (graphDragNode) {
+            graphDragNode.x = pos.x;
+            graphDragNode.y = pos.y;
+            graphDragNode.vx = 0;
+            graphDragNode.vy = 0;
+            return;
+        }
+
+        const node = findNodeAt(pos);
+        graphHoverNode = node;
+        canvas.style.cursor = node ? 'pointer' : 'grab';
+
+        if (node && tooltip) {
+            const lines = node.detail.split('\n');
+            tooltip.innerHTML = `
+                <div class="tt-type">${node.type}</div>
+                <div class="tt-label">${lines[0]}</div>
+                ${lines.slice(1).map(l => `<div class="tt-detail">${l}</div>`).join('')}
+            `;
+            tooltip.style.display = 'block';
+            tooltip.style.left = (e.clientX + 14) + 'px';
+            tooltip.style.top = (e.clientY - 10) + 'px';
+        } else if (tooltip) {
+            tooltip.style.display = 'none';
+        }
+    });
+
+    canvas.addEventListener('mouseup', () => {
+        if (graphDragNode) {
+            graphDragNode.pinned = false;
+            graphDragNode = null;
+        }
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+        graphHoverNode = null;
+        if (graphDragNode) {
+            graphDragNode.pinned = false;
+            graphDragNode = null;
+        }
+        if (tooltip) tooltip.style.display = 'none';
+    });
+}
+
+function resetGraphView() {
+    if (graphAnimFrame) cancelAnimationFrame(graphAnimFrame);
+    graphRunning = false;
+    graphNodes = [];
+    graphEdges = [];
+    loadGraphData();
+}
+
+function focusGraphNode(tag) {
+    if (!tag) return;
+    const node = graphNodes.find(n => n.id === tag);
+    if (!node) return;
+    graphHoverNode = node;
+
+    // Pull the focused node toward center and pin it briefly
+    const wrapper = document.getElementById('graph-canvas-wrapper');
+    if (wrapper) {
+        node.x = wrapper.clientWidth / 2;
+        node.y = wrapper.clientHeight / 2;
+        node.vx = 0;
+        node.vy = 0;
+        node.pinned = true;
+        setTimeout(() => { node.pinned = false; }, 2000);
     }
 }
 

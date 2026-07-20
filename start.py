@@ -12,6 +12,15 @@ import time
 import socket
 import argparse
 
+# Ensure UTF-8 output on Windows
+if sys.platform == "win32":
+    os.environ.setdefault("PYTHONIOENCODING", "utf-8")
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, Exception):
+        pass
+
 # Colour helpers
 def green(s): return f"\033[92m{s}\033[0m"
 def red(s):   return f"\033[91m{s}\033[0m"
@@ -20,10 +29,10 @@ def bold(s):  return f"\033[1m{s}\033[0m"
 def cyan(s):  return f"\033[96m{s}\033[0m"
 
 BANNER = cyan("""
-╔══════════════════════════════════════════════════════════════════╗
-║          AXIOM — The Unified Asset & Operations Brain           ║
-║          Industrial Knowledge Intelligence Platform             ║
-╚══════════════════════════════════════════════════════════════════╝
++==================================================================+
+|          AXIOM -- The Unified Asset & Operations Brain           |
+|          Industrial Knowledge Intelligence Platform              |
++==================================================================+
 """)
 
 

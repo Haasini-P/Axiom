@@ -10,6 +10,14 @@ import logging
 # Add project root to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# Ensure UTF-8 output on Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, Exception):
+        pass
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -54,6 +62,34 @@ def get_telemetry():
     return _telemetry
 
 
+class MockVectorStore:
+    """Minimal in-memory vector store mock for when PostgreSQL is unavailable."""
+    def close(self): pass
+    def store_chunk(self, *a, **kw): pass
+    def store_chunks_batch(self, *a, **kw): pass
+    def similarity_search(self, *a, **kw): return []
+    def get_chunks_by_doc(self, *a, **kw): return []
+    def get_ingestion_status(self, *a, **kw): return None
+    def log_ingestion(self, *a, **kw): pass
+    def update_ingestion_status(self, *a, **kw): pass
+    def log_audit(self, *a, **kw): pass
+    def generate_simple_embedding(self, text: str):
+        import hashlib, struct
+        embedding = []
+        text_lower = text.lower().strip()
+        for i in range(384):
+            chunk = f"{text_lower}_{i}"
+            h = hashlib.md5(chunk.encode()).digest()
+            val = struct.unpack('f', h[:4])[0]
+            val = (val % 2.0) - 1.0
+            embedding.append(round(val, 6))
+        return embedding
+
+
+def _create_mock_vector_store():
+    return MockVectorStore()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Startup and shutdown lifecycle."""
@@ -64,7 +100,7 @@ async def lifespan(app: FastAPI):
     logger.info("  Starting services...")
     logger.info("=" * 60)
 
-    # Initialize Neo4j
+    # Initialize Neo4j (fall back to in-memory mock if unavailable)
     try:
         from backend.retrieval.neo4j_driver import Neo4jDriver
         _neo4j_driver = Neo4jDriver(
@@ -73,20 +109,24 @@ async def lifespan(app: FastAPI):
         if _neo4j_driver.verify_connectivity():
             logger.info("✅ Neo4j connected")
         else:
-            logger.warning("⚠️ Neo4j not reachable — graph queries will fail")
-            _neo4j_driver = None
+            raise ConnectionError("Neo4j not reachable")
     except Exception as e:
-        logger.warning(f"⚠️ Neo4j init failed: {e}")
-        _neo4j_driver = None
+        logger.warning(f"⚠️ Neo4j unavailable ({e}) — using in-memory mock graph")
+        from backend.retrieval.mock_graph import MockNeo4jDriver
+        _neo4j_driver = MockNeo4jDriver()
+        logger.info("✅ Mock Neo4j driver loaded with demo data")
 
-    # Initialize PostgreSQL/pgvector
+    # Initialize PostgreSQL/pgvector (fall back to mock if unavailable)
     try:
         from backend.retrieval.vector_store import VectorStore
-        _vector_store = VectorStore(settings.postgres_dsn)
+        vs = VectorStore(settings.postgres_dsn)
+        # Test the connection by actually connecting
+        vs._get_conn()
+        _vector_store = vs
         logger.info("✅ PostgreSQL/pgvector connected")
     except Exception as e:
-        logger.warning(f"⚠️ PostgreSQL init failed: {e}")
-        _vector_store = None
+        logger.warning(f"⚠️ PostgreSQL unavailable ({e}) — using mock vector store")
+        _vector_store = _create_mock_vector_store()
 
     # Initialize Ingestion Worker
     if _neo4j_driver and _vector_store:
