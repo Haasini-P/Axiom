@@ -5,17 +5,6 @@
 
 #### Transforming Raw Industrial Data into Trusted, Explainable Decisions
 
-<img src="assets/architecture.png" width="1000"/>
-
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-![React](https://img.shields.io/badge/React-Frontend-61DAFB)
-![Neo4j](https://img.shields.io/badge/Neo4j-Knowledge_Graph-018BFF)
-![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-orange)
-![License](https://img.shields.io/badge/License-MIT-green)
-
----
-
 ### Industrial Knowledge Intelligence Platform for Explainable AI Decision Making
 
 *"AXIOM doesn't just find information. It understands, reasons, and delivers trusted industrial decisions."*
