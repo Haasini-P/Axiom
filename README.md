@@ -1,67 +1,52 @@
-<div align="center">
-
 # AXIOM
+
 ### The Unified Asset Intelligence & Reasoning Platform
 
-#### Transforming Raw Industrial Data into Trusted, Explainable Decisions
+### Transforming Raw Industrial Knowledge into Trusted, Explainable Decisions
 
-### Industrial Knowledge Intelligence Platform for Explainable AI Decision Making
+### Industrial Knowledge Intelligence Platform
 
-*"AXIOM doesn't just find information. It understands, reasons, and delivers trusted industrial decisions."*
+**Knowledge before Generation • Evidence before Recommendation • Reasoning before Decision**
 
-</div>
+# Problem
 
----
+Industrial enterprises generate enormous amounts of operational knowledge every day.
 
-# Problem Statement
+- 📄 OEM Manuals
+- 🏭 P&ID Drawings
+- 📋 SOPs & Work Instructions
+- 🛠 Maintenance Logs
+- 📧 Emails & Service Tickets
+- 📊 Sensor & IoT Data
+- 📑 Inspection Reports
+- 👷 Tribal Knowledge
 
-Industrial enterprises generate massive amounts of knowledge across:
+Although this information exists, it remains scattered across disconnected systems.
 
-- OEM Manuals
-- Standard Operating Procedures (SOPs)
-- Maintenance Logs
-- P&ID Drawings
-- Inspection Reports
-- Emails & Tickets
-- Sensor Data
-- Meeting Notes
+During equipment failures, engineers spend valuable time **searching documents instead of solving problems.**
 
-However, this knowledge remains fragmented across multiple systems.
+Traditional AI assistants retrieve documents.
 
-When engineers face a critical operational issue, valuable time is spent searching documents rather than solving problems.
-
-Traditional RAG systems retrieve documents.
-
-AXIOM reasons over industrial knowledge.
+**AXIOM reasons over connected industrial knowledge.**
 
 ---
 
 # What is AXIOM?
 
-AXIOM is an **Industrial Knowledge Intelligence Platform** that transforms unstructured engineering knowledge into explainable operational decisions.
+AXIOM is an **Industrial Knowledge Intelligence Platform** that transforms fragmented industrial knowledge into trusted, explainable operational decisions.
 
-Instead of simply retrieving documents using semantic search, AXIOM builds a **Living Industrial Knowledge Graph**, performs **Hybrid Retrieval**, and reasons through an **Operational Reasoning Engine (ORE)** supported by multiple domain-specific AI agents.
+Unlike traditional Retrieval-Augmented Generation (RAG) systems, AXIOM separates **knowledge retrieval** from **operational reasoning** through its Operational Reasoning Engine (ORE).
 
-The result is transparent, evidence-backed recommendations that engineers can trust.
+The platform combines:
 
----
-
-# Key Features
-
-- Multi-modal industrial document ingestion
-- OCR & Layout-aware document understanding
 - Living Industrial Knowledge Graph
-- Hybrid Graph + Semantic Retrieval
-- Operational Reasoning Engine (ORE)
-- Multi-Agent Debate & Validation
-- Contradiction Detection
-- Engineering Rule Validation
-- Explainable AI Recommendations
+- Hybrid Retrieval Engine
+- Multi-Agent Reasoning
+- Explainable AI
 - Root Cause Analysis
-- Knowledge Graph Visualization
-- Timeline-based Asset History
-- Confidence Scoring with Evidence
-- Enterprise-ready Architecture
+- Confidence-based Decision Making
+
+to deliver recommendations engineers can understand and trust.
 
 ---
 
@@ -69,13 +54,13 @@ The result is transparent, evidence-backed recommendations that engineers can tr
 
 <div align="center">
 
-<img src="assets/architecture.png" width="1100"/>
+<img src="assets/architecture.png" width="100%">
 
 </div>
 
 ---
 
-# System Workflow
+# How AXIOM Works
 
 ```text
 Industrial Documents
@@ -84,7 +69,7 @@ Industrial Documents
 Document Intelligence
         │
         ▼
-Knowledge Graph Construction
+Living Knowledge Graph
         │
         ▼
 Hybrid Retrieval Engine
@@ -96,140 +81,108 @@ Operational Reasoning Engine (ORE)
 Multi-Agent Collaboration
         │
         ▼
-Explainable Decision Package
+Engineering Validation
         │
         ▼
-Mission Control Dashboard
+Confidence Scoring
+        │
+        ▼
+Explainable Decision Package
 ```
 
 ---
 
-# Architecture Overview
+# Core Capabilities
 
-## 1. Multimodal Knowledge Ingestion
-
-AXIOM accepts industrial knowledge from multiple sources:
-
-- PDF Manuals
-- P&ID Drawings
-- SOPs
-- Sensor Logs
-- Emails
-- Meeting Notes
-- Maintenance Reports
-
----
-
-## 2. Document Understanding
-
-The ingestion pipeline extracts structured engineering knowledge using:
+## 📄 Intelligent Document Processing
 
 - OCR
-- LayoutLM
+- Layout Understanding
 - Entity Extraction
 - Relationship Extraction
-- Table Parsing
-- Metadata Extraction
+- Table Extraction
+- Metadata Processing
 
 ---
 
-## 3. Living Industrial Knowledge Graph
+## 🧠 Living Industrial Knowledge Graph
 
-Instead of isolated documents, AXIOM builds a continuously evolving industrial knowledge graph connecting:
+Automatically connects
 
 - Equipment
 - Components
 - Engineers
 - Failures
+- Maintenance
 - SOPs
-- Maintenance History
+- Operational Events
 
-Knowledge is stored across:
-
-- Neo4j
-- pgvector
-- TimescaleDB
+creating a continuously evolving industrial knowledge network.
 
 ---
 
-## 4. Hybrid Retrieval Engine
+## 🔍 Hybrid Retrieval Engine
 
-Every user query is processed using:
+Instead of relying only on semantic search, AXIOM combines
 
 - Graph Traversal
-- Semantic Search
+- Vector Similarity Search
 - Context Ranking
 - Evidence Selection
 
-This ensures only grounded knowledge reaches the reasoning layer.
+ensuring only relevant and grounded information reaches the reasoning engine.
 
 ---
 
-## 5. Operational Reasoning Engine (ORE)
+## ⚙ Operational Reasoning Engine (ORE)
 
-ORE is the intelligence core of AXIOM.
+The intelligence core of AXIOM.
 
-It performs:
+ORE performs
 
 - Evidence Collection
 - Contradiction Detection
 - Multi-Agent Debate
 - Engineering Rule Validation
-- Confidence Calculation
+- Confidence Assessment
 - Explainable Decision Generation
 
-Unlike traditional RAG systems, reasoning is completely separated from retrieval.
+---
+
+## 🤖 Domain Agent Mesh
+
+Independent expert agents collaborate before making recommendations.
+
+Current agents include
+
+- 🛡 Safety Agent
+- ⚙ Maintenance Agent
+- 📈 Reliability Agent
+- 📜 Compliance Agent
+- 🏭 Production Agent
+- 💰 Cost Agent
+
+Rather than averaging opinions, AXIOM explicitly models disagreements before generating a final recommendation.
 
 ---
 
-## 6. Domain Agent Mesh
+## 📊 Explainable Decision Package
 
-Specialized AI agents independently evaluate industrial evidence.
+Every recommendation contains
 
-Current agents include:
-
-- Safety Agent
-- Reliability Agent
-- Maintenance Agent
-- Compliance Agent
-- Production Agent
-- Cost Agent
-
-Conflicting opinions are explicitly modeled instead of averaged.
-
----
-
-## 7. Explainable Decision Output
-
-Every recommendation contains:
-
-- Final Recommendation
+- Recommendation
 - Confidence Score
 - Supporting Evidence
 - Source Citations
-- Knowledge Graph View
-- Root Cause Timeline
-
-Engineers understand **why** the recommendation was generated.
-
----
-
-## 8. Experience Layer
-
-AXIOM supports multiple interfaces:
-
-- Mission Control Dashboard
-- Mobile Application
-- Voice Interface
-- AR Equipment Scanner
-- Enterprise APIs
-- Analytics Dashboard
+- Root Cause Analysis
+- Knowledge Graph Context
+- Timeline Visualization
 
 ---
 
 # Why AXIOM?
 
-Traditional Industrial AI
+## Traditional Industrial AI
 
 ```text
 Documents
@@ -241,23 +194,121 @@ LLM
 Answer
 ```
 
-AXIOM
+## AXIOM
 
 ```text
-Industrial Documents
-        │
+Industrial Knowledge
+         │
 Knowledge Graph
-        │
+         │
 Hybrid Retrieval
-        │
+         │
 Operational Reasoning Engine
-        │
+         │
 Multi-Agent Validation
-        │
+         │
+Engineering Rules
+         │
 Explainable Recommendation
 ```
 
-AXIOM focuses on **trust**, **reasoning**, and **engineering evidence** rather than text generation.
+---
+
+# REST API
+
+AXIOM exposes a production-ready REST API built using **FastAPI**.
+
+## API Documentation
+
+```
+http://localhost:8000/docs
+```
+
+## OpenAPI
+
+```
+http://localhost:8000/openapi.json
+```
+
+---
+
+## Document APIs
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/api/v1/documents/ingest` | Upload industrial documents |
+| GET | `/api/v1/documents/status/{doc_id}` | Processing status |
+
+---
+
+## Operational Reasoning
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/api/v1/reasoning/query` | Explainable industrial reasoning |
+
+---
+
+## Root Cause Analysis
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/api/v1/rca/simulate` | AI-assisted RCA simulation |
+
+---
+
+## Knowledge Graph
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/v1/graph/stats` | Knowledge Graph Statistics |
+| GET | `/api/v1/graph/equipment` | Equipment List |
+| GET | `/api/v1/graph/equipment/{tag}` | Equipment Details |
+| GET | `/api/v1/graph/contradictions` | Engineering Contradictions |
+| GET | `/api/v1/timeline/{tag}` | Equipment Timeline |
+
+---
+
+## Telemetry
+
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/v1/telemetry/latest` | Latest Sensor Values |
+
+---
+
+## System
+
+| Method | Endpoint |
+|---------|----------|
+| GET | `/` |
+| GET | `/health` |
+
+---
+
+# Example Query
+
+```json
+{
+    "question":"Why did Pump P-2101 fail?"
+}
+```
+
+---
+
+# Example Response
+
+```json
+{
+  "recommendation":"Bearing degradation detected.",
+  "confidence":0.96,
+  "citations":[
+      "Maintenance Report 2024",
+      "OEM Manual Section 5"
+  ],
+  "supporting_evidence":[...]
+}
+```
 
 ---
 
@@ -267,501 +318,59 @@ AXIOM focuses on **trust**, **reasoning**, and **engineering evidence** rather t
 |--------|------------|
 | Frontend | React.js, Tailwind CSS |
 | Backend | FastAPI |
-| Programming Language | Python |
-| OCR | Tesseract, LayoutLM |
+| Programming | Python |
+| AI Framework | LangGraph |
 | Knowledge Graph | Neo4j |
 | Vector Store | pgvector |
-| Time-series | TimescaleDB |
-| Agent Framework | LangGraph |
 | Database | PostgreSQL |
-| LLM | OpenAI / Ollama |
+| Time-series | TimescaleDB |
+| OCR | LayoutLM |
 | Visualization | React Flow |
 
 ---
 
-# Future Scope
+# Repository Structure
 
-AXIOM is designed to integrate with:
+```text
+AXIOM/
 
-- SAP PM
-- IBM Maximo
-- SCADA Systems
-- OPC-UA
-- Industrial IoT
-- Digital Twins
-- Predictive Maintenance Pipelines
+frontend/
+backend/
+agents/
+api/
+graph/
+database/
+assets/
+docs/
+README.md
+requirements.txt
+```
 
 ---
 
-# Project Highlights
+# Future Roadmap
 
-- Explainable AI
-- Industrial Knowledge Intelligence
-- Multi-Agent Reasoning
-- Hybrid Retrieval Architecture
-- Knowledge Graph Intelligence
-- Root Cause Analysis
-- Enterprise-grade System Design
+- ✅ Intelligent Document Processing
+- ✅ Knowledge Graph Construction
+- ✅ Hybrid Retrieval
+- ✅ Operational Reasoning Engine
+- ✅ Multi-Agent Decision Support
+- ✅ Explainable AI
+- ⏳ IoT Integration
+- ⏳ Digital Twin Support
+- ⏳ SAP PM Integration
+- ⏳ SCADA Connectivity
+- ⏳ Predictive Maintenance
 
 ---
 
 # Demo
 
-📹 **Live Prototype Demonstration**
+### Live Prototype
 
-> *(Add your YouTube Unlisted link here)*
+## 🎥 Live Demo
 
----
-
-<div >
-
-# AXIOM API
-
-### Industrial Knowledge Intelligence Platform Backend
-
-**The Unified Asset & Operations Brain**
-
-REST API for Document Intelligence, Knowledge Graph Construction, Operational Reasoning, Root Cause Analysis and Explainable Industrial AI.
-
-</div>
-
----
-
-# Overview
-
-AXIOM API is the backend service powering the **Industrial Knowledge Intelligence Platform**.
-
-It provides APIs for:
-
-- Document Ingestion
-- Knowledge Graph Construction
-- Hybrid Retrieval
-- Operational Reasoning Engine (ORE)
-- Multi-Agent Decision Making
-- Root Cause Analysis
-- Explainable AI Responses
-- Telemetry & Timeline Services
-
-The API is built using **FastAPI** and follows the **OpenAPI 3.1** specification.
-
----
-
-# Architecture
-
-```text
-                Client Applications
-                       │
-     ┌─────────────────┼──────────────────┐
-     │                 │                  │
- Dashboard         Mobile App      Voice Interface
-     │                 │                  │
-     └──────────── REST API ──────────────┘
-                       │
-      ┌────────────────┼────────────────┐
-      │                │                │
- Document APIs   Reasoning APIs   Graph APIs
-      │                │                │
-      └──────────── AXIOM Core ─────────────┘
-                       │
-        Knowledge Graph + ORE + Agent Mesh
-```
-
----
-
-# Getting Started
-
-Clone the repository
-
-```bash
-git clone https://github.com/yourusername/AXIOM.git
-
-cd backend
-```
-
-Create virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate
-
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Linux / Mac
-
-```bash
-source venv/bin/activate
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Run
-
-```bash
-uvicorn app.main:app --reload
-```
-
----
-
-# API Documentation
-
-Interactive Swagger UI
-
-```
-http://localhost:8000/docs
-```
-
-ReDoc
-
-```
-http://localhost:8000/redoc
-```
-
-OpenAPI JSON
-
-```
-http://localhost:8000/openapi.json
-```
-
----
-
-# API Modules
-
-```
-Document Intelligence
-│
-├── Document Upload
-├── OCR
-├── Entity Extraction
-├── Relationship Extraction
-└── Knowledge Graph Generation
-
-Operational Reasoning Engine
-│
-├── Hybrid Retrieval
-├── Evidence Collection
-├── Multi-Agent Debate
-├── Engineering Validation
-└── Explainable Decision
-
-Graph Services
-│
-├── Equipment
-├── Timeline
-├── Contradictions
-└── Statistics
-
-Root Cause Analysis
-
-Telemetry
-```
-
----
-
-# API Endpoints
-
-## Document APIs
-
-### Ingest Industrial Document
-
-```http
-POST /api/v1/documents/ingest
-```
-
-Uploads industrial documents into AXIOM.
-
-Supported files include
-
-- PDF
-- TXT
-- Engineering Documents
-
-Response
-
-```json
-{
-  "document_id": "...",
-  "status": "processing",
-  "pipeline": [
-    "OCR",
-    "Entity Extraction",
-    "Knowledge Graph",
-    "Embedding"
-  ]
-}
-```
-
----
-
-### Get Ingestion Status
-
-```http
-GET /api/v1/documents/status/{doc_id}
-```
-
-Returns current processing stage.
-
----
-
-# Operational Reasoning Engine
-
-## Industrial Query
-
-```http
-POST /api/v1/reasoning/query
-```
-
-Example Request
-
-```json
-{
-  "question":"Why did Pump P-2101 fail?"
-}
-```
-
-Example Response
-
-```json
-{
-  "recommendation":"Bearing degradation caused abnormal vibration.",
-  "confidence":0.94,
-  "citations":[...],
-  "agent_opinions":[...]
-}
-```
-
----
-
-# Root Cause Analysis
-
-## Simulate RCA
-
-```http
-POST /api/v1/rca/simulate
-```
-
-Runs AI-assisted Root Cause Analysis.
-
-Returns
-
-- Root Cause
-- Supporting Evidence
-- Timeline
-- Confidence
-- Recommendation
-
----
-
-# Knowledge Graph APIs
-
-## Graph Statistics
-
-```http
-GET /api/v1/graph/stats
-```
-
-Returns
-
-- Nodes
-- Relationships
-- Documents
-- Knowledge Score
-
----
-
-## Equipment List
-
-```http
-GET /api/v1/graph/equipment
-```
-
-Returns all equipment discovered from industrial documents.
-
----
-
-## Equipment Details
-
-```http
-GET /api/v1/graph/equipment/{tag}
-```
-
-Returns
-
-- Components
-- Maintenance History
-- Failures
-- Related SOPs
-- Timeline
-
----
-
-## Knowledge Contradictions
-
-```http
-GET /api/v1/graph/contradictions
-```
-
-Lists conflicting engineering knowledge detected by ORE.
-
-Examples
-
-- Outdated SOP
-- Conflicting OEM Manual
-- Duplicate Maintenance Records
-
----
-
-# Timeline API
-
-## Equipment Timeline
-
-```http
-GET /api/v1/timeline/{tag}
-```
-
-Returns chronological history of
-
-- Installation
-- Maintenance
-- Failures
-- Repairs
-- Inspections
-
----
-
-# Telemetry API
-
-## Latest Telemetry
-
-```http
-GET /api/v1/telemetry/latest
-```
-
-Returns
-
-- Temperature
-- Pressure
-- RPM
-- Vibration
-- Flow Rate
-
----
-
-# Health
-
-```http
-GET /health
-```
-
-Checks service availability.
-
-Example
-
-```json
-{
-    "status":"healthy"
-}
-```
-
----
-
-# API Workflow
-
-```text
-Upload Document
-        │
-        ▼
-OCR & Parsing
-        │
-        ▼
-Knowledge Graph Construction
-        │
-        ▼
-Hybrid Retrieval
-        │
-        ▼
-Operational Reasoning Engine
-        │
-        ▼
-Multi-Agent Collaboration
-        │
-        ▼
-Engineering Validation
-        │
-        ▼
-Confidence Scoring
-        │
-        ▼
-Explainable Decision
-        │
-        ▼
-REST Response
-```
-
----
-
-# Request Models
-
-The API uses strongly typed Pydantic models.
-
-## Models
-
-- QueryRequest
-- RCARequest
-- UserContext
-- BodyIngestDocument
-
----
-
-# Response Models
-
-- QueryResponse
-- RCAResponse
-- AgentOpinion
-- DebateTurn
-- EvidenceItem
-- PipelineStep
-- EnrichedIngestResponse
-
----
-
-# Features
-
-- FastAPI Backend
-- OpenAPI 3.1
-- Interactive Swagger Docs
-- Knowledge Graph APIs
-- Explainable AI
-- Operational Reasoning Engine
-- Multi-Agent Decision Support
-- Root Cause Analysis
-- Timeline Analytics
-- Telemetry Services
-
----
-
-# Tech Stack
-
-| Component | Technology |
-|------------|------------|
-| Framework | FastAPI |
-| Language | Python |
-| API Spec | OpenAPI 3.1 |
-| Validation | Pydantic |
-| Knowledge Graph | Neo4j |
-| Vector Database | pgvector |
-| Time-series | TimescaleDB |
-| AI Workflow | LangGraph |
-| Database | PostgreSQL |
+[![AXIOM Demo](https://img.youtube.com/vi/J76v7xtRdTE/maxresdefault.jpg)](https://youtu.be/J76v7xtRdTE)
 
 ---
 
@@ -771,79 +380,35 @@ The API uses strongly typed Pydantic models.
 
 **AI Engineer • Full Stack Developer • System Architect**
 
-Designed and developed the complete backend architecture for AXIOM including:
-
-- REST APIs
-- Operational Reasoning Engine (ORE)
-- Knowledge Graph APIs
-- Document Intelligence Pipeline
-- Explainable AI Services
-- Root Cause Analysis Engine
-- Multi-Agent Workflow
-- FastAPI Backend
-
----
-
-<div align="center">
-
-### AXIOM API
-
-**Retrieval and Reasoning as two distinct, auditable engineering disciplines.**
-
-</div>
-
-# Repository Structure
-
-```text
-AXIOM/
-│
-├── frontend/
-├── backend/
-├── graph/
-├── agents/
-├── api/
-├── assets/
-│     └── architecture.png
-├── docs/
-├── README.md
-└── requirements.txt
-```
-
----
-
-# Developed By
-
-## Haasini Palagiri
-
-**Sole Developer | AI Engineer | Full Stack Developer**
-
-Designed, Architected and Developed AXIOM as an end-to-end Industrial Knowledge Intelligence Platform.
-
-Responsibilities included:
+Designed and developed AXIOM end-to-end, including:
 
 - System Architecture
-- AI Workflow Design
-- Operational Reasoning Engine (ORE)
-- Knowledge Graph Design
 - Frontend Development
 - Backend Development
-- API Integration
-- Database Design
+- FastAPI REST APIs
+- Operational Reasoning Engine (ORE)
+- Knowledge Graph Design
+- AI Agent Orchestration
+- Explainable AI Pipeline
 - Dashboard Design
-- AI Agent Development
+- Root Cause Analysis Engine
 
 ---
 
 # Core Philosophy
 
-> **Knowledge before Generation**
+> Knowledge before Generation
 
-> **Evidence before Recommendation**
+> Evidence before Recommendation
 
-> **Reasoning before Decision**
+> Reasoning before Decision
 
-> **Explainability before Automation**
+> Explainability before Automation
 
-> **Trust before Intelligence**
+> Trust before Intelligence
 
 ---
+
+Made with ❤️ by **Haasini Palagiri**
+
+</div>
