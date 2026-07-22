@@ -12,14 +12,14 @@
 
 Industrial enterprises generate enormous amounts of operational knowledge every day.
 
-- 📄 OEM Manuals
-- 🏭 P&ID Drawings
-- 📋 SOPs & Work Instructions
-- 🛠 Maintenance Logs
-- 📧 Emails & Service Tickets
-- 📊 Sensor & IoT Data
-- 📑 Inspection Reports
-- 👷 Tribal Knowledge
+- OEM Manuals
+- P&ID Drawings
+- SOPs & Work Instructions
+- Maintenance Logs
+- Emails & Service Tickets
+- Sensor & IoT Data
+- Inspection Reports
+- Tribal Knowledge
 
 Although this information exists, it remains scattered across disconnected systems.
 
@@ -94,7 +94,7 @@ Explainable Decision Package
 
 # Core Capabilities
 
-## 📄 Intelligent Document Processing
+## Intelligent Document Processing
 
 - OCR
 - Layout Understanding
@@ -105,7 +105,7 @@ Explainable Decision Package
 
 ---
 
-## 🧠 Living Industrial Knowledge Graph
+##  Living Industrial Knowledge Graph
 
 Automatically connects
 
@@ -121,7 +121,7 @@ creating a continuously evolving industrial knowledge network.
 
 ---
 
-## 🔍 Hybrid Retrieval Engine
+##  Hybrid Retrieval Engine
 
 Instead of relying only on semantic search, AXIOM combines
 
@@ -134,7 +134,7 @@ ensuring only relevant and grounded information reaches the reasoning engine.
 
 ---
 
-## ⚙ Operational Reasoning Engine (ORE)
+## Operational Reasoning Engine (ORE)
 
 The intelligence core of AXIOM.
 
@@ -149,24 +149,24 @@ ORE performs
 
 ---
 
-## 🤖 Domain Agent Mesh
+##  Domain Agent Mesh
 
 Independent expert agents collaborate before making recommendations.
 
 Current agents include
 
-- 🛡 Safety Agent
-- ⚙ Maintenance Agent
-- 📈 Reliability Agent
-- 📜 Compliance Agent
-- 🏭 Production Agent
-- 💰 Cost Agent
+-  Safety Agent
+-  Maintenance Agent
+-  Reliability Agent
+-  Compliance Agent
+-  Production Agent
+-  Cost Agent
 
 Rather than averaging opinions, AXIOM explicitly models disagreements before generating a final recommendation.
 
 ---
 
-## 📊 Explainable Decision Package
+##  Explainable Decision Package
 
 Every recommendation contains
 
@@ -368,7 +368,7 @@ requirements.txt
 
 ### Live Prototype
 
-## 🎥 Live Demo
+##  Live Demo
 
 [![AXIOM Demo](https://img.youtube.com/vi/J76v7xtRdTE/maxresdefault.jpg)](https://youtu.be/J76v7xtRdTE)
 
@@ -408,7 +408,3 @@ Designed and developed AXIOM end-to-end, including:
 > Trust before Intelligence
 
 ---
-
-Made with ❤️ by **Haasini Palagiri**
-
-</div>
