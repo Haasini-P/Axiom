@@ -54,7 +54,7 @@ to deliver recommendations engineers can understand and trust.
 
 <div align="center">
 
-<img src="assets/architecture.png" width="100%">
+<img src="architecture.png" width="100%">
 
 </div>
 
