@@ -1,230 +1,389 @@
-﻿# AXIOM: The Unified Asset & Operations Brain
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
-[![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg)](https://www.python.org/)
-[![Live Demo](https://img.shields.io/badge/Deployed-Live_Link-blueviolet.svg)](https://axiom-unified-brain.onrender.com)
+# AXIOM
+### The Unified Asset Intelligence & Reasoning Platform
 
-**Target Problem Statement:** PS 8 - AI for Industrial Knowledge Intelligence: Unified Asset & Operations Brain
+#### Transforming Raw Industrial Data into Trusted, Explainable Decisions
 
----
+<img src="assets/architecture.png" width="1000"/>
 
-## 🌐 Deployed Link & Live Demo
-The platform is deployed and accessible at:
-🔗 **[AXIOM Unified Operations Dashboard](https://axiom-unified-brain.onrender.com)** *(Placeholder link for active deployment)*
-
----
-
-## 1. Product Vision
-Every large industrial site runs on knowledge that is scattered, siloed, and slowly disappearing. fragmented systems contribute to 18-22% of unplanned downtime in heavy industry.
-
-**AXIOM** exists to turn every engineering drawing, maintenance record, safety procedure, inspection report, OEM manual, and project file into a single living, queryable, continuously updating brain—one that doesn't just retrieve information, but reasons over it the way a 25-year veteran engineer would, with evidence, safety boundaries, and absolute traceability.
-
-> [!IMPORTANT]
-> **Core Architecture Philosophy:** AXIOM treats industrial knowledge retrieval and industrial knowledge reasoning as two distinct, auditable engineering disciplines—instead of collapsing them into a single opaque LLM call.
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![React](https://img.shields.io/badge/React-Frontend-61DAFB)
+![Neo4j](https://img.shields.io/badge/Neo4j-Knowledge_Graph-018BFF)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
 
-## 2. Complete Architecture Diagram
-The AXIOM platform is organized into eight layers, separating the probabilistic retrieval engine from the deterministic reasoning logic:
+### Industrial Knowledge Intelligence Platform for Explainable AI Decision Making
 
-`mermaid
-graph TD
-    subgraph Ingestion [1. Source Systems & Ingestion]
-        A1[SharePoint / Share Drives] --> B[Ingestion Connectors]
-        A2[EAM / CMMS: SAP, Maximo] --> B
-        A3[Active Directory / Mail Servers] --> B
-        A4[P&IDs / CAD Drawings] --> B
-    end
+*"AXIOM doesn't just find information. It understands, reasons, and delivers trusted industrial decisions."*
 
-    subgraph Parsing [2. Document Intelligence]
-        B --> C1[OCR & Layout Parser]
-        B --> C2[GNN P&ID Redline Vectorizer]
-        B --> C3[NLP Entity & Relation Extractor]
-        B --> C4[Table Extractor]
-    end
-
-    subgraph Storage [3. Living Knowledge Graph]
-        C1 & C2 & C3 & C4 --> D1[(Neo4j Graph Database: ISO 14224/CFIHOS Schema)]
-        C3 --> D2[(Qdrant Vector Database)]
-        B --> D3[(TimescaleDB Telemetry DB)]
-    end
-
-    subgraph Retrieval [4. Retrieval & Understanding]
-        E1[User Query] --> E2[Intent Classifier]
-        E2 --> E3[Hybrid Graph-Vector Retriever]
-        D1 & D2 & D3 --> E3
-        E3 --> E4[Context Re-Ranker]
-    end
-
-    subgraph ORE [5. Operational Reasoning Engine]
-        E4 --> F1[Evidence Aggregator]
-        F1 --> F2[Contradiction Detector]
-        F2 --> F3[Multi-Agent Debate Arena]
-        F3 --> F4[Deterministic Physics-Constraint Gate]
-    end
-
-    subgraph Mesh [6. Domain Agent Mesh]
-        F3 <--> G1[Safety Agent]
-        F3 <--> G2[Maintenance Agent]
-        F3 <--> G3[Compliance Agent]
-        F3 <--> G4[Reliability Agent]
-        F3 <--> G5[Production Agent]
-        F3 <--> G6[Cost Agent]
-    end
-
-    subgraph AppService [7. Application Services]
-        F4 --> H1[Expert Knowledge Copilot]
-        F4 --> H2[RCA & Maintenance Engine]
-        F4 --> H3[Quality & Regulatory Service]
-        F4 --> H4[Lessons Learned Engine]
-    end
-
-    subgraph Experience [8. Experience Layer]
-        H1 & H2 & H3 & H4 --> I1[Web Console]
-        H1 & H2 & H3 & H4 --> I2[Mobile App - Offline First]
-        H1 & H2 & H3 & H4 --> I3[Voice / IVR Interface]
-        H1 & H2 & H3 & H4 --> I4[AR Overlay View]
-    end
-
-    style Ingestion fill:#f9f,stroke:#333,stroke-width:2px
-    style Parsing fill:#bbf,stroke:#333,stroke-width:2px
-    style Storage fill:#ddf,stroke:#333,stroke-width:2px
-    style ORE fill:#dfd,stroke:#333,stroke-width:2px
-    style Mesh fill:#fdd,stroke:#333,stroke-width:2px
-`
+</div>
 
 ---
 
-## 3. Product Differentiators
-1. **Context-Aware Knowledge Graph:** Entities are linked with situational metadata (operating conditions, shift, location) mapped strictly to **ISO 14224** and **CFIHOS** standards.
-2. **Dynamic Equipment Timeline:** Every asset has a living chronological ledger of every document, event, and decision ever associated with it.
-3. **Deterministic Physics-Constraint Gate:** ORE does not rely on generative LLMs to make safety calculations. Recommendations are routed through a symbolic physics constraint solver (like Z3 Prover) loaded with physical laws. If an LLM suggests an operation that violates pressure limits ({actual} > P_{limit}$), the Gate overrides the LLM with a hard safety block.
-4. **Decision Confidence Index (DCI):** Combines evidence quality, agent agreement, and recency into a single auditable 0-100 score:
-   \text{Confidence} = 0.35 \times \text{Evidence Quality} + 0.25 \times \text{Agent Agreement} + 0.20 \times \text{Source Recency} + 0.20 \times \text{Evidence Completeness}
+# Problem Statement
+
+Industrial enterprises generate massive amounts of knowledge across:
+
+- OEM Manuals
+- Standard Operating Procedures (SOPs)
+- Maintenance Logs
+- P&ID Drawings
+- Inspection Reports
+- Emails & Tickets
+- Sensor Data
+- Meeting Notes
+
+However, this knowledge remains fragmented across multiple systems.
+
+When engineers face a critical operational issue, valuable time is spent searching documents rather than solving problems.
+
+Traditional RAG systems retrieve documents.
+
+AXIOM reasons over industrial knowledge.
 
 ---
 
-## 4. Multi-Agent Debate Arena
-Six specialized agents evaluate the retrieved evidence bundle from their respective domain perspectives and return a confidence-scored verdict:
+# What is AXIOM?
 
-`mermaid
-graph TD
-    A[ORE Coordinator] --> B[Safety Agent]
-    A --> C[Maintenance Agent]
-    A --> D[Compliance Agent]
-    A --> E[Reliability Agent]
-    A --> F[Production Agent]
-    A --> H[Cost Agent]
+AXIOM is an **Industrial Knowledge Intelligence Platform** that transforms unstructured engineering knowledge into explainable operational decisions.
 
-    B --> G[Debate Synthesis Hub]
-    C --> G
-    D --> G
-    E --> G
-    F --> G
-    H --> G
+Instead of simply retrieving documents using semantic search, AXIOM builds a **Living Industrial Knowledge Graph**, performs **Hybrid Retrieval**, and reasons through an **Operational Reasoning Engine (ORE)** supported by multiple domain-specific AI agents.
 
-    G --> I{Are Agent Scores Aligned?}
-    I -->|Yes| J[Generate Standard Action]
-    I -->|No - Mismatch| K[Execute Conflict Resolution Matrix]
-    K --> L[Priority Rule: Safety > Compliance > Production]
-    L --> M[Generate Mitigated Recommendation]
-`
-
-* **Safety Agent:** Monitors explosive gas levels, safety procedures, isolation tags, and active permits.
-* **Maintenance Agent:** Focuses on tool lists, torque specifications, work order history, and OEM maintenance guidelines.
-* **Compliance Agent:** Evaluates regulations (e.g., OISD, OSHA, Indian Factory Act) to confirm legality.
-* **Reliability Agent:** Estimates probability of failure (PoF), wear characteristics, and asset life impact.
-* **Production Agent:** Tracks operational throughput, current run rates, and the cost of isolation downtime.
-* **Cost Agent:** Evaluates repair vs replace economics and budget boundaries.
+The result is transparent, evidence-backed recommendations that engineers can trust.
 
 ---
 
-## 5. Technology Stack
-* **Knowledge Graph:** Neo4j (ISO 14224 & CFIHOS standard taxonomy)
-* **Vector Database:** Qdrant (metadata-filterable vector search)
-* **Relational / Time-Series DB:** PostgreSQL / TimescaleDB (sensor logs)
-* **Symbolic Solver:** Z3 Theorem Prover (Python API for hard constraint solving)
-* **Backend Framework:** FastAPI & Uvicorn (low-latency async execution threads)
-* **OCR & PDF Intelligence:** LayoutLMv3 / PyMuPDF
-* **P&ID Computer Vision:** OpenCV (Color delta detection for hand-drawn redline updates)
-* **NLP Models:** Fine-tuned Llama-3-8B-Instruct & sentence-transformers
+# Key Features
+
+- Multi-modal industrial document ingestion
+- OCR & Layout-aware document understanding
+- Living Industrial Knowledge Graph
+- Hybrid Graph + Semantic Retrieval
+- Operational Reasoning Engine (ORE)
+- Multi-Agent Debate & Validation
+- Contradiction Detection
+- Engineering Rule Validation
+- Explainable AI Recommendations
+- Root Cause Analysis
+- Knowledge Graph Visualization
+- Timeline-based Asset History
+- Confidence Scoring with Evidence
+- Enterprise-ready Architecture
 
 ---
 
-## 6. How to Clone & Run Locally
+# Architecture
 
-### 1. Clone the Repository
-`ash
-git clone https://github.com/Haasini-P/Axiom.git
-cd Axiom
-`
+<div align="center">
 
-### 2. Configure Virtual Environment & Dependencies
-`ash
-# Windows
-python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+<img src="assets/architecture.png" width="1100"/>
 
-# macOS / Linux
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-`
-
-### 3. Copy Environment Configuration
-`ash
-cp .env.example .env
-`
-
-### 4. Run the Server (Without Docker / Degraded Mode)
-This runs the dashboard, ORE reasoning engine, Z3 physics gate, and live telemetry simulator (using an in-memory database fallback):
-`ash
-# Windows
-.venv\Scripts\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
-
-# macOS / Linux
-.venv/bin/python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
-`
-Open **http://localhost:8000** in your browser.
+</div>
 
 ---
 
-## 🐳 Docker Setup (For Full Feature Support)
-To enable Neo4j Graph DB & PostgreSQL TimescaleDB for ingestion and RCA queries:
+# System Workflow
 
-1. **Start Databases:**
-   `ash
-   docker compose up -d
-   `
-2. **Seed Knowledge Graph:**
-   `ash
-   python -m db_init.seed.seed_graph
-   `
-3. **Run AXIOM Start Script:**
-   `ash
-   python start.py
-   `
-
----
-
-## 🧪 Running Tests
-The project features a comprehensive test suite (24/24 passing tests) covering the intent classifier, ORE pipeline, physics overrides, and live endpoints:
-`ash
-# Set console encoding to support symbols
-="utf-8"
-
-# Run pytest unit tests
-python -m pytest tests/ -v
-
-# Run live API integration tests
-python tests/test_live_api.py
-`
+```text
+Industrial Documents
+        │
+        ▼
+Document Intelligence
+        │
+        ▼
+Knowledge Graph Construction
+        │
+        ▼
+Hybrid Retrieval Engine
+        │
+        ▼
+Operational Reasoning Engine (ORE)
+        │
+        ▼
+Multi-Agent Collaboration
+        │
+        ▼
+Explainable Decision Package
+        │
+        ▼
+Mission Control Dashboard
+```
 
 ---
 
-## 📋 API Documentation
-Once the server is running, explore the interactive documentation:
-* **Interactive OpenAPI/Swagger Docs:** http://localhost:8000/docs
-* **ReDoc System Docs:** http://localhost:8000/redoc
-* **Platform Health Endpoint:** http://localhost:8000/health
+# Architecture Overview
+
+## 1. Multimodal Knowledge Ingestion
+
+AXIOM accepts industrial knowledge from multiple sources:
+
+- PDF Manuals
+- P&ID Drawings
+- SOPs
+- Sensor Logs
+- Emails
+- Meeting Notes
+- Maintenance Reports
+
+---
+
+## 2. Document Understanding
+
+The ingestion pipeline extracts structured engineering knowledge using:
+
+- OCR
+- LayoutLM
+- Entity Extraction
+- Relationship Extraction
+- Table Parsing
+- Metadata Extraction
+
+---
+
+## 3. Living Industrial Knowledge Graph
+
+Instead of isolated documents, AXIOM builds a continuously evolving industrial knowledge graph connecting:
+
+- Equipment
+- Components
+- Engineers
+- Failures
+- SOPs
+- Maintenance History
+
+Knowledge is stored across:
+
+- Neo4j
+- pgvector
+- TimescaleDB
+
+---
+
+## 4. Hybrid Retrieval Engine
+
+Every user query is processed using:
+
+- Graph Traversal
+- Semantic Search
+- Context Ranking
+- Evidence Selection
+
+This ensures only grounded knowledge reaches the reasoning layer.
+
+---
+
+## 5. Operational Reasoning Engine (ORE)
+
+ORE is the intelligence core of AXIOM.
+
+It performs:
+
+- Evidence Collection
+- Contradiction Detection
+- Multi-Agent Debate
+- Engineering Rule Validation
+- Confidence Calculation
+- Explainable Decision Generation
+
+Unlike traditional RAG systems, reasoning is completely separated from retrieval.
+
+---
+
+## 6. Domain Agent Mesh
+
+Specialized AI agents independently evaluate industrial evidence.
+
+Current agents include:
+
+- Safety Agent
+- Reliability Agent
+- Maintenance Agent
+- Compliance Agent
+- Production Agent
+- Cost Agent
+
+Conflicting opinions are explicitly modeled instead of averaged.
+
+---
+
+## 7. Explainable Decision Output
+
+Every recommendation contains:
+
+- Final Recommendation
+- Confidence Score
+- Supporting Evidence
+- Source Citations
+- Knowledge Graph View
+- Root Cause Timeline
+
+Engineers understand **why** the recommendation was generated.
+
+---
+
+## 8. Experience Layer
+
+AXIOM supports multiple interfaces:
+
+- Mission Control Dashboard
+- Mobile Application
+- Voice Interface
+- AR Equipment Scanner
+- Enterprise APIs
+- Analytics Dashboard
+
+---
+
+# Why AXIOM?
+
+Traditional Industrial AI
+
+```text
+Documents
+      │
+Vector Search
+      │
+LLM
+      │
+Answer
+```
+
+AXIOM
+
+```text
+Industrial Documents
+        │
+Knowledge Graph
+        │
+Hybrid Retrieval
+        │
+Operational Reasoning Engine
+        │
+Multi-Agent Validation
+        │
+Explainable Recommendation
+```
+
+AXIOM focuses on **trust**, **reasoning**, and **engineering evidence** rather than text generation.
+
+---
+
+# Technology Stack
+
+| Layer | Technology |
+|--------|------------|
+| Frontend | React.js, Tailwind CSS |
+| Backend | FastAPI |
+| Programming Language | Python |
+| OCR | Tesseract, LayoutLM |
+| Knowledge Graph | Neo4j |
+| Vector Store | pgvector |
+| Time-series | TimescaleDB |
+| Agent Framework | LangGraph |
+| Database | PostgreSQL |
+| LLM | OpenAI / Ollama |
+| Visualization | React Flow |
+
+---
+
+# Future Scope
+
+AXIOM is designed to integrate with:
+
+- SAP PM
+- IBM Maximo
+- SCADA Systems
+- OPC-UA
+- Industrial IoT
+- Digital Twins
+- Predictive Maintenance Pipelines
+
+---
+
+# Project Highlights
+
+- Explainable AI
+- Industrial Knowledge Intelligence
+- Multi-Agent Reasoning
+- Hybrid Retrieval Architecture
+- Knowledge Graph Intelligence
+- Root Cause Analysis
+- Enterprise-grade System Design
+
+---
+
+# Demo
+
+📹 **Live Prototype Demonstration**
+
+> *(Add your YouTube Unlisted link here)*
+
+---
+
+# Repository Structure
+
+```text
+AXIOM/
+│
+├── frontend/
+├── backend/
+├── graph/
+├── agents/
+├── api/
+├── assets/
+│     └── architecture.png
+├── docs/
+├── README.md
+└── requirements.txt
+```
+
+---
+
+# Developed By
+
+## Haasini Palagiri
+
+**Sole Developer | AI Engineer | Full Stack Developer**
+
+Designed, Architected and Developed AXIOM as an end-to-end Industrial Knowledge Intelligence Platform.
+
+Responsibilities included:
+
+- System Architecture
+- AI Workflow Design
+- Operational Reasoning Engine (ORE)
+- Knowledge Graph Design
+- Frontend Development
+- Backend Development
+- API Integration
+- Database Design
+- Dashboard Design
+- AI Agent Development
+
+---
+
+# Core Philosophy
+
+> **Knowledge before Generation**
+
+> **Evidence before Recommendation**
+
+> **Reasoning before Decision**
+
+> **Explainability before Automation**
+
+> **Trust before Intelligence**
+
+---
+
+<div align="center">
+
+### ⭐ If you found AXIOM interesting, consider giving this repository a Star!
+
+Made with ❤️ by **Haasini Palagiri**
+
+</div>
