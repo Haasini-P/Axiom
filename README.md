@@ -4,8 +4,6 @@
 
 ### Transforming Raw Industrial Knowledge into Trusted, Explainable Decisions
 
-### Industrial Knowledge Intelligence Platform
-
 **Knowledge before Generation • Evidence before Recommendation • Reasoning before Decision**
 
 # Problem
