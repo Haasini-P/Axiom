@@ -313,6 +313,485 @@ AXIOM is designed to integrate with:
 
 ---
 
+<div >
+
+# AXIOM API
+
+### Industrial Knowledge Intelligence Platform Backend
+
+**The Unified Asset & Operations Brain**
+
+REST API for Document Intelligence, Knowledge Graph Construction, Operational Reasoning, Root Cause Analysis and Explainable Industrial AI.
+
+</div>
+
+---
+
+# Overview
+
+AXIOM API is the backend service powering the **Industrial Knowledge Intelligence Platform**.
+
+It provides APIs for:
+
+- Document Ingestion
+- Knowledge Graph Construction
+- Hybrid Retrieval
+- Operational Reasoning Engine (ORE)
+- Multi-Agent Decision Making
+- Root Cause Analysis
+- Explainable AI Responses
+- Telemetry & Timeline Services
+
+The API is built using **FastAPI** and follows the **OpenAPI 3.1** specification.
+
+---
+
+# Architecture
+
+```text
+                Client Applications
+                       │
+     ┌─────────────────┼──────────────────┐
+     │                 │                  │
+ Dashboard         Mobile App      Voice Interface
+     │                 │                  │
+     └──────────── REST API ──────────────┘
+                       │
+      ┌────────────────┼────────────────┐
+      │                │                │
+ Document APIs   Reasoning APIs   Graph APIs
+      │                │                │
+      └──────────── AXIOM Core ─────────────┘
+                       │
+        Knowledge Graph + ORE + Agent Mesh
+```
+
+---
+
+# Getting Started
+
+Clone the repository
+
+```bash
+git clone https://github.com/yourusername/AXIOM.git
+
+cd backend
+```
+
+Create virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate
+
+Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Linux / Mac
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+Run
+
+```bash
+uvicorn app.main:app --reload
+```
+
+---
+
+# API Documentation
+
+Interactive Swagger UI
+
+```
+http://localhost:8000/docs
+```
+
+ReDoc
+
+```
+http://localhost:8000/redoc
+```
+
+OpenAPI JSON
+
+```
+http://localhost:8000/openapi.json
+```
+
+---
+
+# API Modules
+
+```
+Document Intelligence
+│
+├── Document Upload
+├── OCR
+├── Entity Extraction
+├── Relationship Extraction
+└── Knowledge Graph Generation
+
+Operational Reasoning Engine
+│
+├── Hybrid Retrieval
+├── Evidence Collection
+├── Multi-Agent Debate
+├── Engineering Validation
+└── Explainable Decision
+
+Graph Services
+│
+├── Equipment
+├── Timeline
+├── Contradictions
+└── Statistics
+
+Root Cause Analysis
+
+Telemetry
+```
+
+---
+
+# API Endpoints
+
+## Document APIs
+
+### Ingest Industrial Document
+
+```http
+POST /api/v1/documents/ingest
+```
+
+Uploads industrial documents into AXIOM.
+
+Supported files include
+
+- PDF
+- TXT
+- Engineering Documents
+
+Response
+
+```json
+{
+  "document_id": "...",
+  "status": "processing",
+  "pipeline": [
+    "OCR",
+    "Entity Extraction",
+    "Knowledge Graph",
+    "Embedding"
+  ]
+}
+```
+
+---
+
+### Get Ingestion Status
+
+```http
+GET /api/v1/documents/status/{doc_id}
+```
+
+Returns current processing stage.
+
+---
+
+# Operational Reasoning Engine
+
+## Industrial Query
+
+```http
+POST /api/v1/reasoning/query
+```
+
+Example Request
+
+```json
+{
+  "question":"Why did Pump P-2101 fail?"
+}
+```
+
+Example Response
+
+```json
+{
+  "recommendation":"Bearing degradation caused abnormal vibration.",
+  "confidence":0.94,
+  "citations":[...],
+  "agent_opinions":[...]
+}
+```
+
+---
+
+# Root Cause Analysis
+
+## Simulate RCA
+
+```http
+POST /api/v1/rca/simulate
+```
+
+Runs AI-assisted Root Cause Analysis.
+
+Returns
+
+- Root Cause
+- Supporting Evidence
+- Timeline
+- Confidence
+- Recommendation
+
+---
+
+# Knowledge Graph APIs
+
+## Graph Statistics
+
+```http
+GET /api/v1/graph/stats
+```
+
+Returns
+
+- Nodes
+- Relationships
+- Documents
+- Knowledge Score
+
+---
+
+## Equipment List
+
+```http
+GET /api/v1/graph/equipment
+```
+
+Returns all equipment discovered from industrial documents.
+
+---
+
+## Equipment Details
+
+```http
+GET /api/v1/graph/equipment/{tag}
+```
+
+Returns
+
+- Components
+- Maintenance History
+- Failures
+- Related SOPs
+- Timeline
+
+---
+
+## Knowledge Contradictions
+
+```http
+GET /api/v1/graph/contradictions
+```
+
+Lists conflicting engineering knowledge detected by ORE.
+
+Examples
+
+- Outdated SOP
+- Conflicting OEM Manual
+- Duplicate Maintenance Records
+
+---
+
+# Timeline API
+
+## Equipment Timeline
+
+```http
+GET /api/v1/timeline/{tag}
+```
+
+Returns chronological history of
+
+- Installation
+- Maintenance
+- Failures
+- Repairs
+- Inspections
+
+---
+
+# Telemetry API
+
+## Latest Telemetry
+
+```http
+GET /api/v1/telemetry/latest
+```
+
+Returns
+
+- Temperature
+- Pressure
+- RPM
+- Vibration
+- Flow Rate
+
+---
+
+# Health
+
+```http
+GET /health
+```
+
+Checks service availability.
+
+Example
+
+```json
+{
+    "status":"healthy"
+}
+```
+
+---
+
+# API Workflow
+
+```text
+Upload Document
+        │
+        ▼
+OCR & Parsing
+        │
+        ▼
+Knowledge Graph Construction
+        │
+        ▼
+Hybrid Retrieval
+        │
+        ▼
+Operational Reasoning Engine
+        │
+        ▼
+Multi-Agent Collaboration
+        │
+        ▼
+Engineering Validation
+        │
+        ▼
+Confidence Scoring
+        │
+        ▼
+Explainable Decision
+        │
+        ▼
+REST Response
+```
+
+---
+
+# Request Models
+
+The API uses strongly typed Pydantic models.
+
+## Models
+
+- QueryRequest
+- RCARequest
+- UserContext
+- BodyIngestDocument
+
+---
+
+# Response Models
+
+- QueryResponse
+- RCAResponse
+- AgentOpinion
+- DebateTurn
+- EvidenceItem
+- PipelineStep
+- EnrichedIngestResponse
+
+---
+
+# Features
+
+- FastAPI Backend
+- OpenAPI 3.1
+- Interactive Swagger Docs
+- Knowledge Graph APIs
+- Explainable AI
+- Operational Reasoning Engine
+- Multi-Agent Decision Support
+- Root Cause Analysis
+- Timeline Analytics
+- Telemetry Services
+
+---
+
+# Tech Stack
+
+| Component | Technology |
+|------------|------------|
+| Framework | FastAPI |
+| Language | Python |
+| API Spec | OpenAPI 3.1 |
+| Validation | Pydantic |
+| Knowledge Graph | Neo4j |
+| Vector Database | pgvector |
+| Time-series | TimescaleDB |
+| AI Workflow | LangGraph |
+| Database | PostgreSQL |
+
+---
+
+# Developed By
+
+## Haasini Palagiri
+
+**AI Engineer • Full Stack Developer • System Architect**
+
+Designed and developed the complete backend architecture for AXIOM including:
+
+- REST APIs
+- Operational Reasoning Engine (ORE)
+- Knowledge Graph APIs
+- Document Intelligence Pipeline
+- Explainable AI Services
+- Root Cause Analysis Engine
+- Multi-Agent Workflow
+- FastAPI Backend
+
+---
+
+<div align="center">
+
+### AXIOM API
+
+**Retrieval and Reasoning as two distinct, auditable engineering disciplines.**
+
+</div>
+
 # Repository Structure
 
 ```text
@@ -368,11 +847,3 @@ Responsibilities included:
 > **Trust before Intelligence**
 
 ---
-
-<div align="center">
-
-### ⭐ If you found AXIOM interesting, consider giving this repository a Star!
-
-Made with ❤️ by **Haasini Palagiri**
-
-</div>
